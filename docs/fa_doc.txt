@@ -1,0 +1,41 @@
+Finite automata
+
+Identifiers and constants are defined with finite automata, M = (Q, Σ, δ, q0, F).
+
+Identifier (identifier_fa.txt)
+  Q = {q0, q1}
+  Σ = {a-z, A-Z, 0-9, _}
+  q0 = q0, F = {q1}
+  δ:  δ(q0, letter) = q1
+      δ(q1, letter | digit | _) = q1
+An identifier starts with a letter and continues with letters, digits or "_".
+
+Constant (constant_fa.txt)
+  Q = {q0, q1}
+  Σ = {0-9}
+  q0 = q0, F = {q1}
+  δ:  δ(q0, digit) = q1
+      δ(q1, digit) = q1
+A constant is a sequence of one or more digits.
+
+Transformation of a finite automaton into a regular grammar (fa_to_rg.py)
+
+The automaton is read from a text file (states, initial state, final states
+and transitions; a class such as [a-zA-Z] stands for one transition for each
+character in it). The program transforms it into a right-linear regular
+grammar with these rules:
+  1. Each state becomes a nonterminal; the initial state becomes the start
+     symbol S.
+  2. For each transition δ(p, a) = q, the production p -> a q is added.
+  3. If q is a final state, the production p -> a is also added.
+  4. If the initial state is final (the empty word is accepted), a new start
+     symbol S' is created, with the productions of S and S' -> ε.
+
+Result for identifiers:            Result for constants:
+  S -> [A-Za-z] A | [A-Za-z]         S -> [0-9] A | [0-9]
+  A -> [0-9A-Z_a-z] A |              A -> [0-9] A | [0-9]
+       [0-9A-Z_a-z]
+
+A class between brackets is a short way of writing one production for each
+character in it. The program can also test words with the automaton
+(option -w): "level" is accepted as an identifier, "2abc" is rejected.
