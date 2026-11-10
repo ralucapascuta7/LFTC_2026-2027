@@ -48,7 +48,7 @@ class FiniteAutomaton:
         self.states = list(states)
         self.initial = initial
         self.finals = set(finals)
-        self.transitions = transitions  # {(state, symbol): {next states}}
+        self.transitions = transitions
         self.alphabet = sorted({symbol for (_, symbol) in transitions})
         known = set(self.states)
         if initial not in known or not self.finals <= known:
@@ -86,7 +86,7 @@ class FiniteAutomaton:
         return bool(current & self.finals)
 
     def __str__(self):
-        grouped = {}  # (source, target) -> symbols
+        grouped = {}
         for (p, symbol), targets in self.transitions.items():
             for q in targets:
                 grouped.setdefault((p, q), set()).add(symbol)
@@ -106,7 +106,7 @@ class RegularGrammar:
     def __init__(self, nonterminals, terminals, productions, start):
         self.nonterminals = nonterminals
         self.terminals = terminals
-        self.productions = productions  # {nonterminal: [(terminal, next or None)]}
+        self.productions = productions
         self.start = start
 
     def __str__(self):
@@ -115,7 +115,7 @@ class RegularGrammar:
                  f"S = {self.start}  (start symbol)",
                  "P:"]
         for nonterminal in self.nonterminals:
-            groups = {}  # next -> terminals (several terminals are printed as a class)
+            groups = {}
             for terminal, nxt in self.productions[nonterminal]:
                 groups.setdefault(nxt, set()).add(terminal)
             alternatives = []
