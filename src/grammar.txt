@@ -1,0 +1,54 @@
+AquaLight Mini-DSL Context-Free Grammar (CFG)
+
+1.  program        -> stmt_list
+2.  stmt_list      -> statement
+3.  stmt_list      -> stmt_list statement
+4.  statement      -> event_handler
+5.  statement      -> emit_call
+6.  statement      -> assignment
+7.  statement      -> if_statement
+8.  statement      -> for_loop
+9.  statement      -> read_operation
+10. statement      -> show_operation
+11. statement      -> lamp_command
+12. event_handler  -> when id as id : stmt_list end
+13. emit_call      -> emit id expression
+14. assignment     -> variable = expression
+15. if_statement   -> if expression : stmt_list end
+16. if_statement   -> if expression : stmt_list else : stmt_list end
+17. for_loop       -> for id in id : stmt_list end
+18. read_operation -> read variable
+19. show_operation -> show expression
+20. lamp_command   -> lamp lamp_property expression
+21. lamp_property  -> brightness
+22. lamp_property  -> color
+23. expression     -> or_expr
+24. or_expr        -> or_expr or and_expr
+25. or_expr        -> and_expr
+26. and_expr       -> and_expr and rel_expr
+27. and_expr       -> rel_expr
+28. rel_expr       -> arith_expr rel_op arith_expr
+29. rel_expr       -> arith_expr
+30. rel_op         -> ==
+31. rel_op         -> !=
+32. rel_op         -> <
+33. rel_op         -> >
+34. rel_op         -> <=
+35. rel_op         -> >=
+36. arith_expr     -> arith_expr + term
+37. arith_expr     -> arith_expr - term
+38. arith_expr     -> term
+39. term           -> term * factor
+40. term           -> term / factor
+41. term           -> factor
+42. factor         -> ( expression )
+43. factor         -> list
+44. factor         -> variable
+45. factor         -> const
+46. list           -> [ arg_list ]
+47. arg_list       -> arg_seq
+48. arg_list       -> epsilon
+49. arg_seq        -> arg_seq , expression
+50. arg_seq        -> expression
+51. variable       -> id
+52. variable       -> id [ expression ]
